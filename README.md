@@ -34,7 +34,12 @@ npm test           # Vitest
 
 ## Deploy
 
-A Vercel usa `vercel.json`: `npm ci`, `npm run build` e publica `dist/`. Um merge na `main` publica em produção.
+O site é publicado em dois lugares a partir da `main`:
+
+- **Vercel** (https://bio-ebon-three.vercel.app): `vercel.json` roda `npm ci`, `npm run build` e publica `dist/` na raiz.
+- **GitHub Pages** (https://leandrorv.github.io/bio/): o workflow `.github/workflows/pages.yml` roda lint, formatação, testes e o build com `BASE_PATH=/bio/`, e publica `dist/`. Em Settings → Pages, a origem precisa ser **GitHub Actions**.
+
+O mesmo workflow roda os testes em cada pull request, sem publicar.
 
 ## Supabase
 
