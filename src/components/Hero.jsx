@@ -8,7 +8,7 @@ export function Hero({ className = '' }) {
       aria-labelledby="hero-name"
     >
       <img
-        src="/assets/images/avatar-leandro.jpg"
+        src={`${import.meta.env.BASE_URL}assets/images/avatar-leandro.jpg`}
         alt="Foto de Leandro Ribeiro Vieira"
         width="600"
         height="600"
