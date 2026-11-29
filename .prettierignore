@@ -1,3 +1,4 @@
 node_modules/
-assets/
-index.html
+dist/
+package-lock.json
+public/

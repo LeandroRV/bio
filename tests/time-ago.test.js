@@ -1,17 +1,6 @@
-import { test } from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { esc, timeAgo } from '../src/utils.js';
-
-test('esc escapa caracteres HTML perigosos', () => {
-  assert.equal(
-    esc('<script>alert("x")</script>&'),
-    '&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;&amp;',
-  );
-});
-
-test('esc converte valores não-string', () => {
-  assert.equal(esc(42), '42');
-});
+import { timeAgo } from '../src/time-ago.js';
 
 test('timeAgo formata intervalos', () => {
   const now = Date.parse('2026-01-10T12:00:00Z');
