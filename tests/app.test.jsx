@@ -36,7 +36,6 @@ describe('conteúdo', () => {
   test('mostra todo o conteúdo do perfil', async () => {
     setup();
     for (const text of [
-      'Disponível para projetos',
       'Leandro Ribeiro Vieira',
       'Analista de Sistemas · Engenheiro de Software',
       'Florianópolis · SC',
@@ -251,9 +250,10 @@ describe('sheet de contato', () => {
 });
 
 describe('tema', () => {
-  test('não há alternador de tema e o slogan foi removido', () => {
+  test('não há alternador de tema, slogan nem selo de status', () => {
     setup();
     expect(screen.queryByRole('button', { name: /modo (escuro|claro)/i })).toBeNull();
     expect(screen.queryByText(/desconectam pessoas de processos/)).toBeNull();
+    expect(screen.queryByText(/Disponível para projetos/)).toBeNull();
   });
 });

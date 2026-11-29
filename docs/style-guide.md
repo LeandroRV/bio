@@ -6,13 +6,13 @@ Estética inspirada nas Human Interface Guidelines da Apple (vidro fosco, cantos
 
 A página tem só o tema claro: o modo escuro do sistema não altera o visual.
 
-| Token                    | Valor                                              |
-| ------------------------ | -------------------------------------------------- |
-| Fundo                    | `#F5F5F7`                                          |
-| Degradê ambiente         | manchas sky/violet/emerald a 20–25% com `blur-3xl` |
-| Cartão (Liquid Glass)    | `bg-white/75`, borda `white/40`                    |
-| Ação principal           | `#007AFF` (azul Apple)                             |
-| Destaque WhatsApp/status | `#34C759` (verde iOS)                              |
+| Token                 | Valor                                              |
+| --------------------- | -------------------------------------------------- |
+| Fundo                 | `#F5F5F7`                                          |
+| Degradê ambiente      | manchas sky/violet/emerald a 20–25% com `blur-3xl` |
+| Cartão (Liquid Glass) | `bg-white/75`, borda `white/40`                    |
+| Ação principal        | `#007AFF` (azul Apple)                             |
+| Destaque WhatsApp     | `#34C759` (verde iOS)                              |
 
 Cartões: `rounded-3xl`, `backdrop-blur-2xl`, `backdrop-saturate-150`, sombra difusa e `hover:scale-[1.01]`. Animações respeitam `prefers-reduced-motion`.
 
@@ -25,7 +25,7 @@ Cartões: `rounded-3xl`, `backdrop-blur-2xl`, `backdrop-saturate-150`, sombra di
 
 ## Componentes
 
-- **Pílulas** (stack, status): `rounded-full`, fundo `black/4`.
+- **Pílulas** (stack): `rounded-full`, fundo `black/4`.
 - **Ícones**: Lucide com `strokeWidth={1.75}`; GitHub, LinkedIn e Instagram usam os traços originais do Lucide em `BrandIcons.jsx`, porque o pacote v1 removeu ícones de marca.
 - **Gaveta do Mural**: expande dentro do cartão (`grid-rows` 0fr → 1fr) e fica `inert` quando fechada.
 - **Sheet de contato**: sobe da base no celular e centraliza no desktop; foco preso, Esc e clique fora fecham.
