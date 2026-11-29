@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { createGuestbook } from './guestbook.js';
 import { AmbientBackground } from './components/AmbientBackground.jsx';
-import { ThemeToggle } from './components/ThemeToggle.jsx';
 import { Hero } from './components/Hero.jsx';
 import { StackCard } from './components/StackCard.jsx';
 import { Socials } from './components/Socials.jsx';
@@ -17,12 +16,9 @@ export default function App({ store }) {
   return (
     <>
       <AmbientBackground />
-      <div className="mx-auto max-w-5xl px-4 pt-4 pb-16 sm:px-6 sm:pt-6">
-        <header className="flex justify-end">
-          <ThemeToggle />
-        </header>
+      <div className="mx-auto max-w-5xl px-4 pt-6 pb-16 sm:px-6 sm:pt-12">
         <main
-          className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-6"
+          className="grid grid-cols-1 gap-4 md:grid-cols-6"
           aria-label="Apresentação profissional de Leandro Ribeiro Vieira"
         >
           <Hero className="md:col-span-4" />

@@ -39,8 +39,7 @@ const LINKS = [
 
 const base =
   'group flex items-center gap-3 rounded-2xl border p-3 transition-all duration-200 active:scale-[0.98] motion-reduce:transition-none';
-const normal =
-  'border-black/5 bg-white/60 hover:bg-white dark:border-white/5 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]';
+const normal = 'border-black/5 bg-white/60 hover:bg-white';
 const green = 'border-transparent bg-ios-green text-white hover:brightness-105';
 
 export function Socials({ store, className = '' }) {
@@ -76,7 +75,7 @@ export function Socials({ store, className = '' }) {
           >
             <span
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                highlight ? 'bg-white/20' : 'bg-black/[0.05] dark:bg-white/10'
+                highlight ? 'bg-white/20' : 'bg-black/[0.05]'
               }`}
             >
               <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -85,7 +84,7 @@ export function Socials({ store, className = '' }) {
               <span className="block text-[15px] font-medium tracking-tight">{name}</span>
               <span
                 className={`block truncate text-[13px] ${
-                  highlight ? 'text-white/85' : 'text-zinc-500 dark:text-zinc-400'
+                  highlight ? 'text-white/85' : 'text-zinc-500'
                 }`}
               >
                 {handle}

@@ -1,7 +1,5 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
   --font-sans:
     -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica,
@@ -41,13 +39,8 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  html.dark {
-    background-color: #000;
-    color-scheme: dark;
-  }
-
   body {
-    @apply font-sans text-zinc-900 dark:text-zinc-100;
+    @apply font-sans text-zinc-900;
   }
 
   button {

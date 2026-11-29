@@ -91,7 +91,7 @@ export function ContactSheet({ open, onClose, store }) {
       >
         <div
           aria-hidden="true"
-          className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-zinc-300 sm:hidden dark:bg-zinc-600"
+          className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-zinc-300 sm:hidden"
         />
         <div className="flex items-center justify-between gap-4">
           <h2 id={titleId} className="text-xl font-semibold tracking-tight">
@@ -101,7 +101,7 @@ export function ContactSheet({ open, onClose, store }) {
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="rounded-full bg-black/5 p-1.5 text-zinc-500 transition hover:bg-black/10 dark:bg-white/10 dark:text-zinc-300 dark:hover:bg-white/15"
+            className="rounded-full bg-black/5 p-1.5 text-zinc-500 transition hover:bg-black/10"
           >
             <X size={18} strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -146,7 +146,7 @@ export function ContactSheet({ open, onClose, store }) {
             aria-live="polite"
             data-kind={feedback?.kind}
             className={`min-h-5 text-center text-[13px] ${
-              feedback?.kind === 'error' ? 'text-red-500' : 'text-emerald-600 dark:text-emerald-400'
+              feedback?.kind === 'error' ? 'text-red-500' : 'text-emerald-600'
             }`}
           >
             {feedback?.text}

@@ -12,26 +12,14 @@
     <meta property="og:title" content="Leandro Ribeiro Vieira" />
     <meta
       property="og:description"
-      content="construindo sistemas que desconectam pessoas de processos."
+      content="Analista de Sistemas e Engenheiro de Software baseado em Florianópolis, SC."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/assets/images/avatar-leandro.jpg" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F5F5F7" />
     <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon" />
     <link rel="apple-touch-icon" href="/assets/images/favicon.ico" />
-    <script>
-      // Aplica o tema antes da primeira pintura para evitar flash.
-      (function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch (e) {}
-        if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        if (theme === 'dark') document.documentElement.classList.add('dark');
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

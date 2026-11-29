@@ -13,7 +13,7 @@ export function StackCard({ className = '' }) {
         {STACK.map((item) => (
           <li
             key={item}
-            className="rounded-full border border-black/5 bg-black/[0.04] px-3.5 py-1.5 text-sm font-medium tracking-tight text-zinc-800 dark:border-white/5 dark:bg-white/[0.08] dark:text-zinc-200"
+            className="rounded-full border border-black/5 bg-black/[0.04] px-3.5 py-1.5 text-sm font-medium tracking-tight text-zinc-800"
           >
             {item}
           </li>

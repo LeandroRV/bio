@@ -98,7 +98,7 @@ export function Guestbook({ guestbook, className = '' }) {
           onClick={() => setDrawerOpen((v) => !v)}
           aria-expanded={drawerOpen}
           aria-controls={drawerId}
-          className="inline-flex items-center gap-1.5 rounded-full bg-apple-blue/10 px-4 py-2 text-sm font-medium text-apple-blue transition hover:bg-apple-blue/15 active:scale-[0.98] dark:bg-apple-blue/20"
+          className="inline-flex items-center gap-1.5 rounded-full bg-apple-blue/10 px-4 py-2 text-sm font-medium text-apple-blue transition hover:bg-apple-blue/15 active:scale-[0.98]"
         >
           <PenLine size={15} strokeWidth={1.75} aria-hidden="true" />
           Deixar recado
@@ -119,7 +119,7 @@ export function Guestbook({ guestbook, className = '' }) {
         }`}
       >
         {/* overflow-clip não cria contêiner rolável: focar um campo durante a animação não o desloca. */}
-        <div className="overflow-clip">
+        <div className="min-h-0 overflow-clip">
           <form onSubmit={publish} noValidate className="-mx-1 space-y-3 px-1 pt-4 pb-4">
             <input
               ref={nameRef}
@@ -142,7 +142,7 @@ export function Guestbook({ guestbook, className = '' }) {
               className={`${field} resize-none`}
             />
             <div className="flex flex-col-reverse items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-[12px] text-zinc-500 dark:text-zinc-400">
+              <p className="text-[12px] text-zinc-500">
                 Você terá 60 segundos para deletar após publicar.
               </p>
               <button type="submit" disabled={busy} className={primaryButton}>
@@ -154,13 +154,9 @@ export function Guestbook({ guestbook, className = '' }) {
       </div>
 
       <div className="mt-5" aria-live="polite">
-        {posts === null && (
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Carregando recados...</p>
-        )}
+        {posts === null && <p className="text-sm text-zinc-500">Carregando recados...</p>}
         {posts?.length === 0 && (
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Nenhum recado ainda. Seja o primeiro!
-          </p>
+          <p className="text-sm text-zinc-500">Nenhum recado ainda. Seja o primeiro!</p>
         )}
         {posts?.length > 0 && (
           <ul className="grid gap-3 sm:grid-cols-2" aria-label="Recados">
@@ -168,7 +164,7 @@ export function Guestbook({ guestbook, className = '' }) {
               <li
                 key={post.id}
                 data-post-id={post.id}
-                className="rounded-2xl border border-black/5 bg-white/55 p-4 backdrop-blur-xl dark:border-white/5 dark:bg-white/[0.04]"
+                className="rounded-2xl border border-black/5 bg-white/55 p-4 backdrop-blur-xl"
               >
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="truncate text-[14px] font-medium tracking-tight">
@@ -178,7 +174,7 @@ export function Guestbook({ guestbook, className = '' }) {
                     {timeAgo(post.created_at)}
                   </span>
                 </div>
-                <p className="mt-1 break-words text-[14px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+                <p className="mt-1 break-words text-[14px] leading-relaxed text-zinc-700">
                   {post.message}
                 </p>
                 {own?.id === post.id && remaining > 0 && (

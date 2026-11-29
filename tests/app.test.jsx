@@ -27,8 +27,6 @@ function setup(options = {}) {
 let alertSpy;
 beforeEach(() => {
   alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
-  document.documentElement.classList.remove('dark');
-  localStorage.clear();
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -42,7 +40,6 @@ describe('conteúdo', () => {
       'Leandro Ribeiro Vieira',
       'Analista de Sistemas · Engenheiro de Software',
       'Florianópolis · SC',
-      'construindo sistemas que desconectam pessoas de processos.',
       'SQL Server',
       'Azure DevOps',
       'REST APIs',
@@ -254,13 +251,9 @@ describe('sheet de contato', () => {
 });
 
 describe('tema', () => {
-  test('alterna claro e escuro e lembra a escolha', async () => {
-    const { user } = setup();
-    await user.click(screen.getByRole('button', { name: 'Ativar modo escuro' }));
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(localStorage.getItem('theme')).toBe('dark');
-    await user.click(screen.getByRole('button', { name: 'Ativar modo claro' }));
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(localStorage.getItem('theme')).toBe('light');
+  test('não há alternador de tema e o slogan foi removido', () => {
+    setup();
+    expect(screen.queryByRole('button', { name: /modo (escuro|claro)/i })).toBeNull();
+    expect(screen.queryByText(/desconectam pessoas de processos/)).toBeNull();
   });
 });

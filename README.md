@@ -1,16 +1,16 @@
 # bio
 
-Portfólio pessoal de Leandro Ribeiro Vieira em React, Vite e Tailwind CSS, com visual no estilo das Human Interface Guidelines da Apple (Liquid Glass, temas claro e escuro). O Supabase guarda o mural de recados, o formulário de contato e os contadores de cliques.
+Portfólio pessoal de Leandro Ribeiro Vieira em React, Vite e Tailwind CSS, com visual no estilo das Human Interface Guidelines da Apple (Liquid Glass, tema claro). O Supabase guarda o mural de recados, o formulário de contato e os contadores de cliques.
 
 ## Estrutura
 
 ```
-index.html                 entrada do Vite (aplica o tema antes da primeira pintura)
+index.html                 entrada do Vite
 public/assets/images/      avatar e favicon
 docs/style-guide.md        tokens e padrões visuais
 src/main.jsx               cria o cliente PostgREST do Supabase e monta o App
 src/App.jsx                layout em bento grid e estado do sheet de contato
-src/components/            Hero, StackCard, Socials, ContactCard, ContactSheet, Guestbook, ThemeToggle
+src/components/            Hero, StackCard, Socials, ContactCard, ContactSheet, Guestbook
 src/store.js               adapter Supabase (mural, contadores, contato)
 src/memory-store.js        adapter em memória com a mesma interface, para testes
 src/guestbook.js           Mural: listar, publicar e retirar (janela de 60 s)
