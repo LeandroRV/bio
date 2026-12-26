@@ -41,6 +41,19 @@ O site é publicado em dois lugares a partir da `main`:
 
 O mesmo workflow roda os testes em cada pull request, sem publicar.
 
+## Manter o Supabase ativo
+
+O plano gratuito do Supabase pausa o projeto depois de cerca de 7 dias sem atividade, e aí o mural, os contadores e o contato param de funcionar. O workflow `.github/workflows/keepalive.yml` evita isso:
+
+- **Onde roda:** no GitHub Actions, a partir da `main`, sem nada instalado na sua máquina.
+- **Quando:** a cada 3 dias, às 12:17 UTC.
+- **O que faz:** `scripts/keepalive.mjs` lê uma linha de `click_counters` com a chave pública. É só leitura: não altera contadores nem dados.
+- **Se falhar** (projeto pausado ou fora do ar): o run fica vermelho e o GitHub avisa por e-mail. Restaure o projeto em https://supabase.com/dashboard.
+
+Para rodar na hora: aba **Actions** → **Manter Supabase ativo** → **Run workflow**. Localmente: `npm run keepalive`.
+
+O GitHub desativa workflows agendados de repositórios públicos depois de 60 dias sem commits. Se isso acontecer, ele avisa por e-mail; reative em **Actions** → **Manter Supabase ativo** → **Enable workflow**.
+
 ## Supabase
 
 Tabelas: `guestbook`, `contact_messages`, `click_counters`; função RPC `increment_click`.
